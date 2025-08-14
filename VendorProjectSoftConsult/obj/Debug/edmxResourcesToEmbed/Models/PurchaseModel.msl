@@ -1,0 +1,73 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="purchase_dbModelStoreContainer" CdmEntityContainer="purchase_dbEntities1">
+    <EntitySetMapping Name="tblPurCustomers">
+      <EntityTypeMapping TypeName="purchase_dbModel.tblPurCustomer">
+        <MappingFragment StoreEntitySet="tblPurCustomer">
+          <ScalarProperty Name="Customer_ID" ColumnName="Customer_ID" />
+          <ScalarProperty Name="Customer_Name" ColumnName="Customer_Name" />
+          <ScalarProperty Name="Customer_CompanyName" ColumnName="Customer_CompanyName" />
+          <ScalarProperty Name="Customer_Address" ColumnName="Customer_Address" />
+          <ScalarProperty Name="Customer_Phone" ColumnName="Customer_Phone" />
+          <ScalarProperty Name="Customer_Email" ColumnName="Customer_Email" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tblPurOrders">
+      <EntityTypeMapping TypeName="purchase_dbModel.tblPurOrder">
+        <MappingFragment StoreEntitySet="tblPurOrder">
+          <ScalarProperty Name="Order_ID" ColumnName="Order_ID" />
+          <ScalarProperty Name="Order_Date" ColumnName="Order_Date" />
+          <ScalarProperty Name="Order_ShippingTerms" ColumnName="Order_ShippingTerms" />
+          <ScalarProperty Name="Order_ShippingMethod" ColumnName="Order_ShippingMethod" />
+          <ScalarProperty Name="Order_DeliveryDate" ColumnName="Order_DeliveryDate" />
+          <ScalarProperty Name="Order_Note" ColumnName="Order_Note" />
+          <ScalarProperty Name="Pur_VendorID" ColumnName="Pur_VendorID" />
+          <ScalarProperty Name="Pur_CustomerID" ColumnName="Pur_CustomerID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tblPurOrderDetails">
+      <EntityTypeMapping TypeName="purchase_dbModel.tblPurOrderDetail">
+        <MappingFragment StoreEntitySet="tblPurOrderDetail">
+          <ScalarProperty Name="OrderDetail_ID" ColumnName="OrderDetail_ID" />
+          <ScalarProperty Name="OrderDetail_Code" ColumnName="OrderDetail_Code" />
+          <ScalarProperty Name="OrderDetail_ProductDescription" ColumnName="OrderDetail_ProductDescription" />
+          <ScalarProperty Name="OrderDetail_Quantity" ColumnName="OrderDetail_Quantity" />
+          <ScalarProperty Name="OrderDetail_UnitPrice" ColumnName="OrderDetail_UnitPrice" />
+          <ScalarProperty Name="OrderDetail_Amount" ColumnName="OrderDetail_Amount" />
+          <ScalarProperty Name="Pur_PONumber" ColumnName="Pur_PONumber" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tblPurOrderSummaries">
+      <EntityTypeMapping TypeName="purchase_dbModel.tblPurOrderSummary">
+        <MappingFragment StoreEntitySet="tblPurOrderSummary">
+          <ScalarProperty Name="OrderSummary_ID" ColumnName="OrderSummary_ID" />
+          <ScalarProperty Name="OrderSummary_Subtotal" ColumnName="OrderSummary_Subtotal" />
+          <ScalarProperty Name="OrderSummary_DiscountPercent" ColumnName="OrderSummary_DiscountPercent" />
+          <ScalarProperty Name="OrderSummary_DiscountAmount" ColumnName="OrderSummary_DiscountAmount" />
+          <ScalarProperty Name="OrderSummary_SalesTaxPercent" ColumnName="OrderSummary_SalesTaxPercent" />
+          <ScalarProperty Name="OrderSummary_SalesTaxAmount" ColumnName="OrderSummary_SalesTaxAmount" />
+          <ScalarProperty Name="OrderSummary_OtherCost" ColumnName="OrderSummary_OtherCost" />
+          <ScalarProperty Name="OrderSummary_ShippingHandling" ColumnName="OrderSummary_ShippingHandling" />
+          <ScalarProperty Name="OrderSummary_TotalAmount" ColumnName="OrderSummary_TotalAmount" />
+          <ScalarProperty Name="Pur_PONumber" ColumnName="Pur_PONumber" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tblPurVendors">
+      <EntityTypeMapping TypeName="purchase_dbModel.tblPurVendor">
+        <MappingFragment StoreEntitySet="tblPurVendor">
+          <ScalarProperty Name="Vendor_ID" ColumnName="Vendor_ID" />
+          <ScalarProperty Name="Vendor_Name" ColumnName="Vendor_Name" />
+          <ScalarProperty Name="Vendor_CompanyName" ColumnName="Vendor_CompanyName" />
+          <ScalarProperty Name="Vendor_Address" ColumnName="Vendor_Address" />
+          <ScalarProperty Name="Vendor_Phone" ColumnName="Vendor_Phone" />
+          <ScalarProperty Name="Vendor_Email" ColumnName="Vendor_Email" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <FunctionImportMapping FunctionImportName="stpPur_Purchase" FunctionName="purchase_dbModel.Store.stpPur_Purchase" />
+  </EntityContainerMapping>
+</Mapping>

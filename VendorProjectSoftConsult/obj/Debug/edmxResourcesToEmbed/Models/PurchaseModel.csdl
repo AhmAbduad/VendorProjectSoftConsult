@@ -1,0 +1,159 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="purchase_dbModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityType Name="tblPurCustomer">
+    <Key>
+      <PropertyRef Name="Customer_ID" />
+    </Key>
+    <Property Name="Customer_ID" Type="Decimal" Precision="18" Scale="0" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Customer_Name" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="Customer_CompanyName" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="Customer_Address" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="Customer_Phone" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="Customer_Email" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <NavigationProperty Name="tblPurOrders" Relationship="Self.Fk_tblPurOrder_tblPurCustomer" FromRole="tblPurCustomer" ToRole="tblPurOrder" />
+  </EntityType>
+  <EntityType Name="tblPurOrder">
+    <Key>
+      <PropertyRef Name="Order_ID" />
+    </Key>
+    <Property Name="Order_ID" Type="Decimal" Precision="18" Scale="0" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Order_Date" Type="DateTime" Precision="3" />
+    <Property Name="Order_ShippingTerms" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="Order_ShippingMethod" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="Order_DeliveryDate" Type="DateTime" Precision="3" />
+    <Property Name="Order_Note" Type="String" MaxLength="300" FixedLength="false" Unicode="false" />
+    <Property Name="Pur_VendorID" Type="Decimal" Precision="18" Scale="0" Nullable="false" />
+    <Property Name="Pur_CustomerID" Type="Decimal" Precision="18" Scale="0" Nullable="false" />
+    <NavigationProperty Name="tblPurCustomer" Relationship="Self.Fk_tblPurOrder_tblPurCustomer" FromRole="tblPurOrder" ToRole="tblPurCustomer" />
+    <NavigationProperty Name="tblPurVendor" Relationship="Self.Fk_tblPurOrder_tblPurVendor" FromRole="tblPurOrder" ToRole="tblPurVendor" />
+    <NavigationProperty Name="tblPurOrderDetails" Relationship="Self.Fk_tblPurOrderDetail_tblPurOrder" FromRole="tblPurOrder" ToRole="tblPurOrderDetail" />
+    <NavigationProperty Name="tblPurOrderSummaries" Relationship="Self.Fk_tblPurOrderSummary_tblPurOrder" FromRole="tblPurOrder" ToRole="tblPurOrderSummary" />
+  </EntityType>
+  <EntityType Name="tblPurOrderDetail">
+    <Key>
+      <PropertyRef Name="OrderDetail_ID" />
+    </Key>
+    <Property Name="OrderDetail_ID" Type="Decimal" Precision="18" Scale="0" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="OrderDetail_Code" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="OrderDetail_ProductDescription" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+    <Property Name="OrderDetail_Quantity" Type="Decimal" Precision="18" Scale="0" />
+    <Property Name="OrderDetail_UnitPrice" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="OrderDetail_Amount" Type="Decimal" Precision="37" Scale="2" annotation:StoreGeneratedPattern="Computed" />
+    <Property Name="Pur_PONumber" Type="Decimal" Precision="18" Scale="0" Nullable="false" />
+    <NavigationProperty Name="tblPurOrder" Relationship="Self.Fk_tblPurOrderDetail_tblPurOrder" FromRole="tblPurOrderDetail" ToRole="tblPurOrder" />
+  </EntityType>
+  <EntityType Name="tblPurOrderSummary">
+    <Key>
+      <PropertyRef Name="OrderSummary_ID" />
+    </Key>
+    <Property Name="OrderSummary_ID" Type="Decimal" Precision="18" Scale="0" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="OrderSummary_Subtotal" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="OrderSummary_DiscountPercent" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="OrderSummary_DiscountAmount" Type="Decimal" Precision="38" Scale="6" annotation:StoreGeneratedPattern="Computed" />
+    <Property Name="OrderSummary_SalesTaxPercent" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="OrderSummary_SalesTaxAmount" Type="Decimal" Precision="38" Scale="6" annotation:StoreGeneratedPattern="Computed" />
+    <Property Name="OrderSummary_OtherCost" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="OrderSummary_ShippingHandling" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="OrderSummary_TotalAmount" Type="Decimal" Precision="38" Scale="6" annotation:StoreGeneratedPattern="Computed" />
+    <Property Name="Pur_PONumber" Type="Decimal" Precision="18" Scale="0" Nullable="false" />
+    <NavigationProperty Name="tblPurOrder" Relationship="Self.Fk_tblPurOrderSummary_tblPurOrder" FromRole="tblPurOrderSummary" ToRole="tblPurOrder" />
+  </EntityType>
+  <EntityType Name="tblPurVendor">
+    <Key>
+      <PropertyRef Name="Vendor_ID" />
+    </Key>
+    <Property Name="Vendor_ID" Type="Decimal" Precision="18" Scale="0" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Vendor_Name" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="Vendor_CompanyName" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="Vendor_Address" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="Vendor_Phone" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="Vendor_Email" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <NavigationProperty Name="tblPurOrders" Relationship="Self.Fk_tblPurOrder_tblPurVendor" FromRole="tblPurVendor" ToRole="tblPurOrder" />
+  </EntityType>
+  <Association Name="Fk_tblPurOrder_tblPurCustomer">
+    <End Role="tblPurCustomer" Type="Self.tblPurCustomer" Multiplicity="1" />
+    <End Role="tblPurOrder" Type="Self.tblPurOrder" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="tblPurCustomer">
+        <PropertyRef Name="Customer_ID" />
+      </Principal>
+      <Dependent Role="tblPurOrder">
+        <PropertyRef Name="Pur_CustomerID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="Fk_tblPurOrder_tblPurVendor">
+    <End Role="tblPurVendor" Type="Self.tblPurVendor" Multiplicity="1" />
+    <End Role="tblPurOrder" Type="Self.tblPurOrder" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="tblPurVendor">
+        <PropertyRef Name="Vendor_ID" />
+      </Principal>
+      <Dependent Role="tblPurOrder">
+        <PropertyRef Name="Pur_VendorID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="Fk_tblPurOrderDetail_tblPurOrder">
+    <End Role="tblPurOrder" Type="Self.tblPurOrder" Multiplicity="1" />
+    <End Role="tblPurOrderDetail" Type="Self.tblPurOrderDetail" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="tblPurOrder">
+        <PropertyRef Name="Order_ID" />
+      </Principal>
+      <Dependent Role="tblPurOrderDetail">
+        <PropertyRef Name="Pur_PONumber" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="Fk_tblPurOrderSummary_tblPurOrder">
+    <End Role="tblPurOrder" Type="Self.tblPurOrder" Multiplicity="1" />
+    <End Role="tblPurOrderSummary" Type="Self.tblPurOrderSummary" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="tblPurOrder">
+        <PropertyRef Name="Order_ID" />
+      </Principal>
+      <Dependent Role="tblPurOrderSummary">
+        <PropertyRef Name="Pur_PONumber" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="purchase_dbEntities1" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="tblPurCustomers" EntityType="Self.tblPurCustomer" />
+    <EntitySet Name="tblPurOrders" EntityType="Self.tblPurOrder" />
+    <EntitySet Name="tblPurOrderDetails" EntityType="Self.tblPurOrderDetail" />
+    <EntitySet Name="tblPurOrderSummaries" EntityType="Self.tblPurOrderSummary" />
+    <EntitySet Name="tblPurVendors" EntityType="Self.tblPurVendor" />
+    <AssociationSet Name="Fk_tblPurOrder_tblPurCustomer" Association="Self.Fk_tblPurOrder_tblPurCustomer">
+      <End Role="tblPurCustomer" EntitySet="tblPurCustomers" />
+      <End Role="tblPurOrder" EntitySet="tblPurOrders" />
+    </AssociationSet>
+    <AssociationSet Name="Fk_tblPurOrder_tblPurVendor" Association="Self.Fk_tblPurOrder_tblPurVendor">
+      <End Role="tblPurVendor" EntitySet="tblPurVendors" />
+      <End Role="tblPurOrder" EntitySet="tblPurOrders" />
+    </AssociationSet>
+    <AssociationSet Name="Fk_tblPurOrderDetail_tblPurOrder" Association="Self.Fk_tblPurOrderDetail_tblPurOrder">
+      <End Role="tblPurOrder" EntitySet="tblPurOrders" />
+      <End Role="tblPurOrderDetail" EntitySet="tblPurOrderDetails" />
+    </AssociationSet>
+    <AssociationSet Name="Fk_tblPurOrderSummary_tblPurOrder" Association="Self.Fk_tblPurOrderSummary_tblPurOrder">
+      <End Role="tblPurOrder" EntitySet="tblPurOrders" />
+      <End Role="tblPurOrderSummary" EntitySet="tblPurOrderSummaries" />
+    </AssociationSet>
+    <FunctionImport Name="stpPur_Purchase">
+      <Parameter Name="dS_Date" Mode="In" Type="DateTime" />
+      <Parameter Name="nS_VendorID" Mode="In" Type="Decimal" />
+      <Parameter Name="nS_CustomerID" Mode="In" Type="Decimal" />
+      <Parameter Name="sS_ShippingTerms" Mode="In" Type="String" />
+      <Parameter Name="sS_ShippingMethod" Mode="In" Type="String" />
+      <Parameter Name="dS_DeliveryDate" Mode="In" Type="DateTime" />
+      <Parameter Name="sS_Note" Mode="In" Type="String" />
+      <Parameter Name="dS_Subtotal" Mode="In" Type="Decimal" />
+      <Parameter Name="dS_DiscountPercent" Mode="In" Type="Decimal" />
+      <Parameter Name="dS_SalesTaxPercent" Mode="In" Type="Decimal" />
+      <Parameter Name="dS_OtherCost" Mode="In" Type="Decimal" />
+      <Parameter Name="dS_ShippingHandling" Mode="In" Type="Decimal" />
+      <Parameter Name="nS_PONumber" Mode="InOut" Type="Decimal" />
+    </FunctionImport>
+  </EntityContainer>
+</Schema>

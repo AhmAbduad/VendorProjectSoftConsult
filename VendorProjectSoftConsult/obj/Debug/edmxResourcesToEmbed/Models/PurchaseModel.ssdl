@@ -1,0 +1,151 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="purchase_dbModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <EntityType Name="tblPurCustomer">
+    <Key>
+      <PropertyRef Name="Customer_ID" />
+    </Key>
+    <Property Name="Customer_ID" Type="numeric" Precision="18" Scale="0" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Customer_Name" Type="varchar" MaxLength="100" />
+    <Property Name="Customer_CompanyName" Type="varchar" MaxLength="100" />
+    <Property Name="Customer_Address" Type="varchar" MaxLength="100" />
+    <Property Name="Customer_Phone" Type="varchar" MaxLength="100" />
+    <Property Name="Customer_Email" Type="varchar" MaxLength="100" />
+  </EntityType>
+  <EntityType Name="tblPurOrder">
+    <Key>
+      <PropertyRef Name="Order_ID" />
+    </Key>
+    <Property Name="Order_ID" Type="numeric" Precision="18" Scale="0" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Order_Date" Type="datetime" />
+    <Property Name="Order_ShippingTerms" Type="varchar" MaxLength="100" />
+    <Property Name="Order_ShippingMethod" Type="varchar" MaxLength="100" />
+    <Property Name="Order_DeliveryDate" Type="datetime" />
+    <Property Name="Order_Note" Type="varchar" MaxLength="300" />
+    <Property Name="Pur_VendorID" Type="numeric" Precision="18" Scale="0" Nullable="false" />
+    <Property Name="Pur_CustomerID" Type="numeric" Precision="18" Scale="0" Nullable="false" />
+  </EntityType>
+  <EntityType Name="tblPurOrderDetail">
+    <Key>
+      <PropertyRef Name="OrderDetail_ID" />
+    </Key>
+    <Property Name="OrderDetail_ID" Type="numeric" Precision="18" Scale="0" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="OrderDetail_Code" Type="varchar" MaxLength="100" />
+    <Property Name="OrderDetail_ProductDescription" Type="varchar" MaxLength="200" />
+    <Property Name="OrderDetail_Quantity" Type="numeric" Precision="18" Scale="0" />
+    <Property Name="OrderDetail_UnitPrice" Type="decimal" Precision="18" Scale="2" />
+    <Property Name="OrderDetail_Amount" Type="numeric" Precision="37" Scale="2" StoreGeneratedPattern="Computed" />
+    <Property Name="Pur_PONumber" Type="numeric" Precision="18" Scale="0" Nullable="false" />
+  </EntityType>
+  <EntityType Name="tblPurOrderSummary">
+    <Key>
+      <PropertyRef Name="OrderSummary_ID" />
+    </Key>
+    <Property Name="OrderSummary_ID" Type="numeric" Precision="18" Scale="0" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="OrderSummary_Subtotal" Type="decimal" Precision="18" Scale="2" />
+    <Property Name="OrderSummary_DiscountPercent" Type="decimal" Precision="18" Scale="2" />
+    <Property Name="OrderSummary_DiscountAmount" Type="decimal" Precision="38" Scale="6" StoreGeneratedPattern="Computed" />
+    <Property Name="OrderSummary_SalesTaxPercent" Type="decimal" Precision="18" Scale="2" />
+    <Property Name="OrderSummary_SalesTaxAmount" Type="decimal" Precision="38" Scale="6" StoreGeneratedPattern="Computed" />
+    <Property Name="OrderSummary_OtherCost" Type="decimal" Precision="18" Scale="2" />
+    <Property Name="OrderSummary_ShippingHandling" Type="decimal" Precision="18" Scale="2" />
+    <Property Name="OrderSummary_TotalAmount" Type="decimal" Precision="38" Scale="6" StoreGeneratedPattern="Computed" />
+    <Property Name="Pur_PONumber" Type="numeric" Precision="18" Scale="0" Nullable="false" />
+  </EntityType>
+  <EntityType Name="tblPurVendor">
+    <Key>
+      <PropertyRef Name="Vendor_ID" />
+    </Key>
+    <Property Name="Vendor_ID" Type="numeric" Precision="18" Scale="0" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Vendor_Name" Type="varchar" MaxLength="100" />
+    <Property Name="Vendor_CompanyName" Type="varchar" MaxLength="100" />
+    <Property Name="Vendor_Address" Type="varchar" MaxLength="100" />
+    <Property Name="Vendor_Phone" Type="varchar" MaxLength="100" />
+    <Property Name="Vendor_Email" Type="varchar" MaxLength="100" />
+  </EntityType>
+  <Association Name="Fk_tblPurOrder_tblPurCustomer">
+    <End Role="tblPurCustomer" Type="Self.tblPurCustomer" Multiplicity="1" />
+    <End Role="tblPurOrder" Type="Self.tblPurOrder" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="tblPurCustomer">
+        <PropertyRef Name="Customer_ID" />
+      </Principal>
+      <Dependent Role="tblPurOrder">
+        <PropertyRef Name="Pur_CustomerID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="Fk_tblPurOrder_tblPurVendor">
+    <End Role="tblPurVendor" Type="Self.tblPurVendor" Multiplicity="1" />
+    <End Role="tblPurOrder" Type="Self.tblPurOrder" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="tblPurVendor">
+        <PropertyRef Name="Vendor_ID" />
+      </Principal>
+      <Dependent Role="tblPurOrder">
+        <PropertyRef Name="Pur_VendorID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="Fk_tblPurOrderDetail_tblPurOrder">
+    <End Role="tblPurOrder" Type="Self.tblPurOrder" Multiplicity="1" />
+    <End Role="tblPurOrderDetail" Type="Self.tblPurOrderDetail" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="tblPurOrder">
+        <PropertyRef Name="Order_ID" />
+      </Principal>
+      <Dependent Role="tblPurOrderDetail">
+        <PropertyRef Name="Pur_PONumber" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="Fk_tblPurOrderSummary_tblPurOrder">
+    <End Role="tblPurOrder" Type="Self.tblPurOrder" Multiplicity="1" />
+    <End Role="tblPurOrderSummary" Type="Self.tblPurOrderSummary" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="tblPurOrder">
+        <PropertyRef Name="Order_ID" />
+      </Principal>
+      <Dependent Role="tblPurOrderSummary">
+        <PropertyRef Name="Pur_PONumber" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Function Name="stpPur_Purchase" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="dS_Date" Type="datetime" Mode="In" />
+    <Parameter Name="nS_VendorID" Type="numeric" Mode="In" />
+    <Parameter Name="nS_CustomerID" Type="numeric" Mode="In" />
+    <Parameter Name="sS_ShippingTerms" Type="varchar" Mode="In" />
+    <Parameter Name="sS_ShippingMethod" Type="varchar" Mode="In" />
+    <Parameter Name="dS_DeliveryDate" Type="datetime" Mode="In" />
+    <Parameter Name="sS_Note" Type="varchar" Mode="In" />
+    <Parameter Name="dS_Subtotal" Type="decimal" Mode="In" />
+    <Parameter Name="dS_DiscountPercent" Type="decimal" Mode="In" />
+    <Parameter Name="dS_SalesTaxPercent" Type="decimal" Mode="In" />
+    <Parameter Name="dS_OtherCost" Type="decimal" Mode="In" />
+    <Parameter Name="dS_ShippingHandling" Type="decimal" Mode="In" />
+    <Parameter Name="nS_PONumber" Type="numeric" Mode="InOut" />
+  </Function>
+  <EntityContainer Name="purchase_dbModelStoreContainer">
+    <EntitySet Name="tblPurCustomer" EntityType="Self.tblPurCustomer" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="tblPurOrder" EntityType="Self.tblPurOrder" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="tblPurOrderDetail" EntityType="Self.tblPurOrderDetail" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="tblPurOrderSummary" EntityType="Self.tblPurOrderSummary" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="tblPurVendor" EntityType="Self.tblPurVendor" Schema="dbo" store:Type="Tables" />
+    <AssociationSet Name="Fk_tblPurOrder_tblPurCustomer" Association="Self.Fk_tblPurOrder_tblPurCustomer">
+      <End Role="tblPurCustomer" EntitySet="tblPurCustomer" />
+      <End Role="tblPurOrder" EntitySet="tblPurOrder" />
+    </AssociationSet>
+    <AssociationSet Name="Fk_tblPurOrder_tblPurVendor" Association="Self.Fk_tblPurOrder_tblPurVendor">
+      <End Role="tblPurVendor" EntitySet="tblPurVendor" />
+      <End Role="tblPurOrder" EntitySet="tblPurOrder" />
+    </AssociationSet>
+    <AssociationSet Name="Fk_tblPurOrderDetail_tblPurOrder" Association="Self.Fk_tblPurOrderDetail_tblPurOrder">
+      <End Role="tblPurOrder" EntitySet="tblPurOrder" />
+      <End Role="tblPurOrderDetail" EntitySet="tblPurOrderDetail" />
+    </AssociationSet>
+    <AssociationSet Name="Fk_tblPurOrderSummary_tblPurOrder" Association="Self.Fk_tblPurOrderSummary_tblPurOrder">
+      <End Role="tblPurOrder" EntitySet="tblPurOrder" />
+      <End Role="tblPurOrderSummary" EntitySet="tblPurOrderSummary" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>

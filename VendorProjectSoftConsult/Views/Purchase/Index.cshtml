@@ -1,0 +1,368 @@
+﻿@model VendorProjectSoftConsult.Models.PurchaseOrderViewModel
+
+
+@using (Html.BeginForm("Index", "Purchase", FormMethod.Get))
+{
+    <div class="col-md-6 text-end">
+        <h2 class="mb-3">Purchase Order</h2>
+        <input type="number" name="PONumber" placeholder="Enter PO Number" class="mb-2" required />
+        <button type="submit" class="btn btn-primary">Get</button>
+    </div>
+}
+
+
+@using (Html.BeginForm("Save", "Purchase", FormMethod.Post))
+{
+    <input type="hidden" name="PONumber" value="@Model.PONumber" />
+
+    <div class="container py-4">
+
+        <button class="btn btn-primary" type="button" onclick="window.location.href='/Purchase/Index?PONumber=0'">Create</button>
+        @{
+                bool showInput = Model.PONumber == 0 || string.IsNullOrEmpty(Model.Vendor_Name);
+        }
+
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <h4>Vendor Details</h4>
+
+                @if (showInput)
+                {
+                    <!-- Show dropdown or text input for new Vendor ID -->
+                    <input type="number" class="form-control mb-2" placeholder="Enter Vendor ID" name="Orders[0].Pur_VendorID" required />
+                }
+                else
+                {
+                    <!-- Show vendor details from existing order -->
+                    <input type="text" class="form-control mb-2" placeholder="Vendor Name" value="@Model.Vendor_Name" name="Vendor_Name" readonly />
+                    <input type="text" class="form-control mb-2" placeholder="Company Name" value="@Model.Vendor_CompanyName" name="Vendor_CompanyName" readonly />
+                    <input type="text" class="form-control mb-2" placeholder="Address" value="@Model.Vendor_Address" name="Vendor_Address" readonly />
+                    <input type="text" class="form-control mb-2" placeholder="Phone" value="@Model.Vendor_Phone" name="Vendor_Phone" readonly />
+                    <input type="email" class="form-control mb-2" placeholder="Email Address" value="@Model.Vendor_Email" name="Vendor_Email" readonly />
+                }
+            </div>
+
+            <div class="col-md-6">
+                <h4>Customer Details</h4>
+
+                @if (showInput)
+                {
+                    <!-- Show dropdown or text input for new Customer ID -->
+                    <input type="number" class="form-control mb-2" placeholder="Enter Customer ID" name="Orders[0].Pur_CustomerID" required />
+                }
+                else
+                {
+                    <!-- Show customer details from existing order -->
+                    <input type="text" class="form-control mb-2" placeholder="Customer Name" value="@Model.Customer_Name" name="Customer_Name" readonly />
+                    <input type="text" class="form-control mb-2" placeholder="Company Name" value="@Model.Customer_CompanyName" name="Customer_CompanyName" readonly />
+                    <input type="text" class="form-control mb-2" placeholder="Address" value="@Model.Customer_Address" name="Customer_Address" readonly />
+                    <input type="text" class="form-control mb-2" placeholder="Phone" value="@Model.Customer_Phone" name="Customer_Phone" readonly />
+                    <input type="email" class="form-control mb-2" placeholder="Email Address" value="@Model.Customer_Email" name="Customer_Email" readonly />
+                }
+            </div>
+        </div>
+
+
+
+
+        <div class="row mb-4">
+            <div class="col">
+                <h4>Shipping Details</h4>
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Shipping Terms</th>
+                            <th>Shipping Method</th>
+                            <th>Delivery Date</th>
+                            <th>Order Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.Orders != null && Model.Orders.Count > 0)
+                        {
+                            for (int i = 0; i < Model.Orders.Count; i++)
+                            {
+                                var isEmpty = Model.PONumber == 0;
+
+                                <tr>
+                                    <td>
+                                        <input type="hidden" name="Orders[@i].Pur_VendorID" value="@Model.Orders[i].Pur_VendorID" />
+                                        <input type="hidden" name="Orders[@i].Pur_CustomerID" value="@Model.Orders[i].Pur_CustomerID" />
+                                        <input type="hidden" name="Orders[@i].PONumber" value="@Model.Orders[i].PONumber" />
+
+                                        <input type="text"
+                                               class="form-control mb-2"
+                                               name="Orders[@i].Order_ShippingTerms"
+                                               value="@(isEmpty ? "" : Model.Orders[i].Order_ShippingTerms)"
+                                               required />
+                                    </td>
+                                    <td>
+                                        <input type="text"
+                                               class="form-control mb-2"
+                                               name="Orders[@i].Order_ShippingMethod"
+                                               value="@(isEmpty ? "" : Model.Orders[i].Order_ShippingMethod)"
+                                               required />
+                                    </td>
+                                    <td>
+                                        <input type="date"
+                                               class="form-control mb-2"
+                                               name="Orders[@i].Order_DeliveryDate"
+                                               value="@(isEmpty ? "" : Model.Orders[i].Order_DeliveryDate.ToString("yyyy-MM-dd"))"
+                                               required />
+                                    </td>
+                                    <td>
+                                        <input type="date"
+                                               class="form-control mb-2"
+                                               name="Orders[@i].Order_Date"
+                                               value="@(isEmpty ? "" : Model.Orders[i].Order_Date.ToString("yyyy-MM-dd"))"
+                                               required />
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            // When Orders is empty, show one blank row
+                            <tr>
+                                <td>
+                                    <input type="hidden" name="Orders[0].Pur_VendorID" value="0" />
+                                    <input type="hidden" name="Orders[0].Pur_CustomerID" value="0" />
+                                    <input type="hidden" name="Orders[0].PONumber" value="0" />
+
+                                    <input type="text"
+                                           class="form-control mb-2"
+                                           name="Orders[0].Order_ShippingTerms"
+                                           value=""
+                                           required />
+                                </td>
+                                <td>
+                                    <input type="text"
+                                           class="form-control mb-2"
+                                           name="Orders[0].Order_ShippingMethod"
+                                           value=""
+                                           required />
+                                </td>
+                                <td>
+                                    <input type="date"
+                                           class="form-control mb-2"
+                                           name="Orders[0].Order_DeliveryDate"
+                                           value=""
+                                           required />
+                                </td>
+                                <td>
+                                    <input type="date"
+                                           class="form-control mb-2"
+                                           name="Orders[0].Order_Date"
+                                           value=""
+                                           required />
+                                </td>
+                            </tr>
+                        }
+
+
+                    </tbody>
+
+                </table>
+            </div>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col">
+                <h4>Order Items</h4>
+                <button type="button" class="btn btn-primary mb-3" onclick="addRow()">Add</button>
+
+                <table class="table table-striped table-bordered" id="orderItemsTable">
+                    <thead>
+                        <tr>
+                            <th>Code</th>
+                            <th>Product Description</th>
+                            <th>Quantity</th>
+                            <th>Unit Price</th>
+                            <th>Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+
+                        @for (int i = 0; i < Model.Details.Count; i++)
+                        {
+                            <tr>
+                                <td>
+                                    <input type="text"
+                                           class="form-control mb-2"
+                                           name="Details[@i].OrderDetail_Code"
+                                           value="@Model.Details[i].OrderDetail_Code" required />
+                                </td>
+                                <td>
+                                    <input type="text"
+                                           class="form-control mb-2"
+                                           name="Details[@i].OrderDetail_ProductDescription"
+                                           value="@Model.Details[i].OrderDetail_ProductDescription" required />
+                                </td>
+                                <td>
+                                    <input type="number"
+                                           class="form-control mb-2"
+                                           name="Details[@i].OrderDetail_Quantity"
+                                           value="@Model.Details[i].OrderDetail_Quantity" required />
+                                </td>
+                                <td>
+                                    <input type="number"
+                                           step="0.01"
+                                           class="form-control mb-2"
+                                           name="Details[@i].OrderDetail_UnitPrice"
+                                           value="@Model.Details[i].OrderDetail_UnitPrice.ToString("0.00")" required />
+                                </td>
+                                <td>
+                                    <input type="text"
+                                           class="form-control mb-2"
+                                           name="Details[@i].OrderDetail_Amount"
+                                           value="@Model.Details[@i].OrderDetail_Amount" required />
+                                </td>
+                            </tr>
+                        }
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Include your form inputs here (PO data and details) -->
+        <button type="submit" class="btn btn-primary">Save</button>
+
+
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <h4>Note</h4>
+
+                <input type="text"
+                       class="form-control"
+                       name="Orders[0].Order_Note"
+                       value="@(Model.Orders.FirstOrDefault()?.Order_Note ?? "")" />
+            </div>
+
+            <div class="col-md-6">
+                <h4>Summary</h4>
+
+                @{
+                    var summary = Model.Summaries.FirstOrDefault();
+                    bool isNewPO = Model.PONumber == 0;
+                }
+
+                <table class="table table-bordered">
+                    <tr>
+                        <th>Subtotal ($)</th>
+                        <td>
+                            <input type="text"
+                                   name="Summaries[0].OrderSummary_Subtotal"
+                                   value="@(isNewPO ? "" : summary?.OrderSummary_Subtotal.ToString())"
+                                   required />
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Discount (%)</th>
+                        <td>
+                            <input type="text"
+                                   name="Summaries[0].OrderSummary_DiscountPercent"
+                                   value="@(isNewPO ? "" : summary?.OrderSummary_DiscountPercent.ToString())"
+                                   required />
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Discount Amount</th>
+                        <td>
+                            @(isNewPO ? "0.00" : summary?.OrderSummary_DiscountAmount.ToString("0.00"))
+                            <input type="hidden"
+                                   name="Summaries[0].OrderSummary_DiscountAmount"
+                                   value="@(isNewPO ? "0" : summary?.OrderSummary_DiscountAmount.ToString())" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Sales Tax (%)</th>
+                        <td>
+                            <input type="text"
+                                   name="Summaries[0].OrderSummary_SalesTaxPercent"
+                                   value="@(isNewPO ? "" : summary?.OrderSummary_SalesTaxPercent.ToString())"
+                                   required />
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Sales Tax Amount</th>
+                        <td>
+                            @(isNewPO ? "0.00" : summary?.OrderSummary_SalesTaxAmount.ToString("0.00"))
+                            <input type="hidden"
+                                   name="Summaries[0].OrderSummary_SalesTaxAmount"
+                                   value="@(isNewPO ? "0" : summary?.OrderSummary_SalesTaxAmount.ToString())" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Other Cost ($)</th>
+                        <td>
+                            <input type="text"
+                                   name="Summaries[0].OrderSummary_OtherCost"
+                                   value="@(isNewPO ? "" : summary?.OrderSummary_OtherCost.ToString())"
+                                   required />
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Shipping & Handling ($)</th>
+                        <td>
+                            <input type="text"
+                                   name="Summaries[0].OrderSummary_ShippingHandling"
+                                   value="@(isNewPO ? "" : summary?.OrderSummary_ShippingHandling.ToString())"
+                                   required />
+                        </td>
+                    </tr>
+                    <tr class="fw-bold">
+                        <th>Total Amount ($)</th>
+                        <td>
+                            @(isNewPO ? "0.00" : summary?.OrderSummary_TotalAmount.ToString("0.00"))
+                            <input type="hidden"
+                                   name="Summaries[0].OrderSummary_TotalAmount"
+                                   value="@(isNewPO ? "0" : summary?.OrderSummary_TotalAmount.ToString())" />
+                        </td>
+                    </tr>
+                </table>
+            </div>
+
+        </div>
+
+    </div>
+}
+
+<script>
+        let orderDetailIndex = @Model.Details.Count; // start from existing count
+
+        function addRow() {
+            const table = document.getElementById("orderItemsTable").getElementsByTagName("tbody")[0];
+            const newRow = table.insertRow();
+
+            // Code
+            let cell1 = newRow.insertCell(0);
+            cell1.innerHTML = `<input type="text" class="form-control mb-2" name="Details[${orderDetailIndex}].OrderDetail_Code" />`;
+
+            // Product Description
+            let cell2 = newRow.insertCell(1);
+            cell2.innerHTML = `<input type="text" class="form-control mb-2" name="Details[${orderDetailIndex}].OrderDetail_ProductDescription" />`;
+
+            // Quantity
+            let cell3 = newRow.insertCell(2);
+            cell3.innerHTML = `<input type="number" class="form-control mb-2" oninput="updateAmount(this)" name="Details[${orderDetailIndex}].OrderDetail_Quantity" />`;
+
+            // Unit Price
+            let cell4 = newRow.insertCell(3);
+            cell4.innerHTML = `<input type="number" step="0.01" class="form-control mb-2" oninput="updateAmount(this)" name="Details[${orderDetailIndex}].OrderDetail_UnitPrice" />`;
+
+            // Amount (readonly)
+            let cell5 = newRow.insertCell(4);
+            cell5.innerHTML = `<input type="text" class="form-control mb-2" name="Details[${orderDetailIndex}].OrderDetail_Amount" />`;
+
+            orderDetailIndex++;
+        }
+
+
+        function updateAmount(input) {
+            const row = input.closest('tr');
+            const qty = parseFloat(row.cells[2].querySelector('input').value) || 0;
+            const price = parseFloat(row.cells[3].querySelector('input').value) || 0;
+            row.cells[4].querySelector('input').value = (qty * price).toFixed(2);
+        }
+</script>
